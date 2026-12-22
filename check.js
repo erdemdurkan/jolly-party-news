@@ -8,7 +8,7 @@ const path = require('node:path');
 
 const CATEGORIES = ['sport', 'magazine', 'science', 'cinema', 'tv', 'weather', 'agenda', 'health', 'commodity', 'nature', 'tech'];
 const ALPHABET = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
-const FEED_DAYS = 4;
+const FEED_DAYS = 7; // oyun bugün dahil 7 günün haberini verir (news_store.dart keepDays)
 const PER_DAY = 5;
 const BANNED =
   /(^| )(CUMHURBAŞKAN|MİLLETVEKİL|BAKANI |BAKANLI|SEÇİM|MİTİNG|İKTİDAR|MUHALEFET|HÜKÜMET|ÖLDÜ|ÖLÜ |ÖLÜM|ÖLEN|VEFAT|HAYATINI KAYBET|CENAZE|CİNAYET|CESET|KAZA |KAZADA|KAZASI|YARALI|YARALAN|TUTUKLA|GÖZALTI|HAPİS|MAHKEME|DAVA |DAVASI|SALDIRI|TERÖR|SAVAŞ|BOMBA|İDDİA|SÖYLENTİ|DEDİKODU|BOŞAN|İHANET)/;

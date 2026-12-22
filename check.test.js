@@ -35,19 +35,20 @@ test('kütüphane: büyük harf çevirisi, ünlü vefatı olur, şiddet olmaz', 
   assert.match(say('BİRÇOK DİLE ÇEVRİLEN MASALLARIYLA ÇOCUKLARIN SEVGİSİNİ KAZANAN ÜNLÜ DANİMARKALI YAZAR BİR SALDIRI SONUCU VEFAT ETTİ'), /yasak/);
 });
 
-test('site üretimi: bozuk dosya ve haber atlanır, son 4 gün, günde en çok 5', () => {
+test('site üretimi: bozuk dosya ve haber atlanır, son 7 gün, günde en çok 5', () => {
   const root = tmp();
   fs.mkdirSync(path.join(root, 'news'));
   fs.mkdirSync(path.join(root, 'history'));
   const w = (f, v) => fs.writeFileSync(path.join(root, f), typeof v === 'string' ? v : JSON.stringify({ items: v }));
   w('news/2026-12-25.json', [news(0), news(0), news(1, { text: 'KISA' }), news(2)]);
   w('news/2026-12-24.json', '{bozuk');
-  w('news/2026-12-20.json', [news(3, { date: '2026-12-20' })]);
+  w('news/2026-12-19.json', [news(3, { date: '2026-12-19' })]); // 7. gün: kalır
+  w('news/2026-12-18.json', [news(1, { date: '2026-12-18' })]); // 8. gün: çıkar
   w('history/12-23.json', seed);
   const out = path.join(root, '_site');
-  assert.deepStrictEqual(c.build(root, out), { feed: 2, history: 1 });
+  assert.deepStrictEqual(c.build(root, out), { feed: 3, history: 1 });
   const feed = JSON.parse(fs.readFileSync(path.join(out, 'feed.json'), 'utf8')).items;
-  assert.deepStrictEqual(feed.map((i) => i.id), ['2026-12-25-1-tech', '2026-12-25-2-tech']);
+  assert.deepStrictEqual(feed.map((i) => i.id), ['2026-12-25-1-tech', '2026-12-25-2-tech', '2026-12-19-1-tech']);
   assert.ok(feed.every((i) => i.gifts.length === 4));
 });
 

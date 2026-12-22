@@ -1,0 +1,33 @@
+# claude/haber-* dallarındaki haberleri denetler, main'e alır ve siteyi yayınlar.
+# "schedule" ile çalışır: iş akışı ve denetim hep main'deki haliyle çalışsın, dal kendi kuralını değiştiremesin.
+name: Haberleri yayınla
+on:
+  schedule: # Türkiye saatiyle 05:40, 07:40, 10:40
+    - cron: '40 2 * * *'
+    - cron: '40 4 * * *'
+    - cron: '40 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Yeni haberleri al
+        run: ./merge.sh
+      - name: Siteyi üret
+        run: node check.js --build _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4

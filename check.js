@@ -13,6 +13,9 @@ const PER_DAY = 5;
 const BANNED =
   /(^| )(CUMHURBAŞKAN|MİLLETVEKİL|BAKANI |BAKANLI|SEÇİM|MİTİNG|İKTİDAR|MUHALEFET|HÜKÜMET|ÖLDÜ|ÖLÜ |ÖLÜM|ÖLEN|VEFAT|HAYATINI KAYBET|CENAZE|CİNAYET|CESET|KAZA |KAZADA|KAZASI|YARALI|YARALAN|TUTUKLA|GÖZALTI|HAPİS|MAHKEME|DAVA |DAVASI|SALDIRI|TERÖR|SAVAŞ|BOMBA|İDDİA|SÖYLENTİ|DEDİKODU|BOŞAN|İHANET)/;
 
+/** Tarih olaylarında ünlü kişilerin vefatı olabilir (2026-12-22 kullanıcı); şiddet ve söylenti yine olmaz. */
+const HISTORY_BANNED = /(^| )(CİNAYET|CESET|KAZADA|KAZASI|SALDIRI|TERÖR|SAVAŞ|BOMBA|İDAM|KATLİAM|SUİKAST|İNTİHAR|DARBE|HAPİS|TUTUKLA|İDDİA|SÖYLENTİ|DEDİKODU|BOŞAN|İHANET)/;
+
 const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const tidy = (s) => String(s ?? '').trim().replace(/\s+/g, ' ');
 const lettersOf = (text) => [...text.replaceAll(' ', '')];
@@ -39,7 +42,7 @@ function check(item, day) {
   if (letters.length < 85 || letters.length > 125) bad.push(`text ${letters.length} harf; boşluksuz 90–120 olmalı`);
   const long = text.split(' ').filter((w) => w.length > 15);
   if (long.length) bad.push(`15 harften uzun kelime: ${long.join(', ')}`);
-  if (BANNED.test(`${text} `)) bad.push('yasak konu');
+  if ((history ? HISTORY_BANNED : BANNED).test(`${text} `)) bad.push('yasak konu');
   if (!isDay(item.date)) bad.push('date YYYY-AA-GG olmalı');
   else if (history ? item.date.slice(5) !== day : item.date !== day && item.date !== addDays(day, -1)) bad.push(`date ${item.date} bu dosyaya uymuyor`);
   if (history ? item.category !== 'history' : !CATEGORIES.includes(item.category)) bad.push(`konu yanlış: ${item.category}`);
@@ -72,12 +75,14 @@ function load(root, dir) {
   const name = dir === 'news' ? /^\d{4}-\d{2}-\d{2}\.json$/ : /^\d{2}-\d{2}\.json$/;
   const full = path.join(root, dir);
   const files = fs.existsSync(full) ? fs.readdirSync(full).filter((f) => f.endsWith('.json')).sort() : [];
-  const seen = [];
+  const news = dir === 'news';
+  let seen = [];
   return files
     .map((f) => {
       const day = f.slice(0, -5);
       const problems = [];
       const good = [];
+      if (!news) seen = []; // tarih olayları yalnız kendi gününde karşılaştırılır
       if (!name.test(f)) return { day, good, problems: [`${f}: dosya adı yanlış`] };
       let items;
       try {
@@ -110,7 +115,7 @@ function build(root, out) {
   fs.writeFileSync(path.join(out, 'feed.json'), JSON.stringify({ items: feed }));
   const history = load(root, 'history').filter((d) => d.good.length);
   for (const d of history) {
-    fs.writeFileSync(path.join(out, 'history', `${d.day}.json`), JSON.stringify({ items: d.good.map((g) => ({ id: `h-${d.day}-${g.date.slice(0, 4)}-${giftsOf(g.text)}`, ...g })) }));
+    fs.writeFileSync(path.join(out, 'history', `${d.day}.json`), JSON.stringify({ items: d.good.map((g, i) => ({ id: `h-${d.day}-${i + 1}`, ...g })) }));
   }
   return { feed: feed.length, history: history.length };
 }

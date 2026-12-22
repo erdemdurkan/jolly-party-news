@@ -27,6 +27,14 @@ test('denetim', () => {
   assert.match(bad(null), /haber değil/);
 });
 
+test('kütüphane: büyük harf çevirisi, ünlü vefatı olur, şiddet olmaz', () => {
+  const { upper } = require('./tarih/yaz.js');
+  assert.strictEqual(upper("Ankara'da ışık, hâlâ İyi: Frédéric Müller-Çığ!"), 'ANKARADA IŞIK HALA İYİ FREDERİC MÜLLER ÇIĞ');
+  const say = (text) => c.check({ ...seed[0], text }, '12-23').join('|');
+  assert.strictEqual(say('BİRÇOK DİLE ÇEVRİLEN MASALLARIYLA ÇOCUKLARIN SEVGİSİNİ KAZANAN ÜNLÜ DANİMARKALI YAZAR KOPENHAG KENTİNDE VEFAT ETTİ'), '');
+  assert.match(say('BİRÇOK DİLE ÇEVRİLEN MASALLARIYLA ÇOCUKLARIN SEVGİSİNİ KAZANAN ÜNLÜ DANİMARKALI YAZAR BİR SALDIRI SONUCU VEFAT ETTİ'), /yasak/);
+});
+
 test('site üretimi: bozuk dosya ve haber atlanır, son 4 gün, günde en çok 5', () => {
   const root = tmp();
   fs.mkdirSync(path.join(root, 'news'));

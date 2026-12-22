@@ -4,9 +4,9 @@
 
 Hangi ay olduğu sana verilen mesajda yazar (aşağıda AA).
 
-1. `python3 tarih/indir.py $(seq -f 'AA-%02g' 1 SONGUN)` ile o ayın listelerini indir (Şubat 29 gün). "OLMADI" yazan günleri yeniden dene.
-2. `python3 tarih/goster.py AA-01 AA-02 AA-03 AA-04 AA-05` ile adayları beşer gün oku. Satır: `no|tür|yıl|olay || sayfa: özet`.
-3. Her gün için 5 aday seç, yazdıklarını `tarih/taslak/AA.json` dosyasına ekle (JSON dizisi): `{"gun":"AA-GG","no":12,"cumle":"…","detay":"…","devam":"…"}`
+1. `python3 tarih/indir.py AA` ile o ayın listelerini indir (5–10 dakika sürer, arka planda çalıştır; sonunda "AA: 31 gün" yazar). Aradaki "429" satırları normaldir, bekle.
+2. `python3 tarih/goster.py AA-01 AA-02 AA-03 AA-04 AA-05` ile adayları beşer gün oku. Satır: `no|tür|yıl|olay`.
+3. Her gün için 5 aday seç, yazdıklarını `tarih/taslak/AA.json` dosyasına ekle (JSON dizisi): `{"gun":"AA-GG","no":"5c8e","cumle":"…","detay":"…","devam":"…"}`
 4. Her beş günde bir `node tarih/yaz.js AA AA-01 AA-02 …` çalıştır, sorunları düzelt. Sonunda `node tarih/yaz.js AA` temiz çıkmalı.
 5. Yalnız `tarih/taslak/AA.json` dosyasını `claude/tarih-AA` dalına gönder. Başka dosya ekleme, main'e gönderme, çekme isteği açma.
 

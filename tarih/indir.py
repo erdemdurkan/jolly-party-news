@@ -63,5 +63,5 @@ def safe(d):
 
 if __name__ == '__main__':
     days = sys.argv[1:] or [(date(2024, 1, 1) + timedelta(i)).strftime('%m-%d') for i in range(366)]
-    with ThreadPoolExecutor(3) as p: list(p.map(safe, days))
+    with ThreadPoolExecutor(6) as p: list(p.map(safe, days))
     print('bitti', len([f for f in os.listdir(OUT) if f.endswith('.json')]))

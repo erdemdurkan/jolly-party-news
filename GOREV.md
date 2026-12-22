@@ -44,7 +44,9 @@ Var olan `history/12-23.json` örnektir. Alanlar: `category`, `date`, `text`, `d
 
 ## Bitirirken
 
-1. Yazdığın her haberi kaynağıyla bir kez daha karşılaştır: isim, sayı, tarih. Uymayanı düzelt ya da sil.
+1. Son kontrol: her haberin kaynağını yeniden aç ve text, detail, story içindeki HER cümleyi tek tek karşılaştır. Kim yaptı, kime oldu (örneğin kartı hangi takımın oyuncusu gördü), sayı, tarih, yer. Kaynakta açıkça yazmayan ayrıntıyı sil; tahminle tamamlama.
+   - Maç haberinde canlı anlatım sayfasını değil, maç bittikten sonra yazılmış maç yazısını kullan.
+   - Kaynak yalnız duyuru gününü veriyorsa "duyuruldu" de, "o gün oldu" deme.
 2. `node check.js` çalıştır, sorun kalmayana kadar düzelt.
 3. Yalnız `news/` ve `history/` dosyalarını ekle, `claude/haber-YYYY-AA-GG` dalına gönder. `main` dalına gönderme, çekme isteği açma, başka dosyaya dokunma. Yayını depodaki GitHub işi yapar.
 

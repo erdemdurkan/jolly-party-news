@@ -11,13 +11,14 @@ const news = (i, extra) => ({ ...seed[i], category: 'tech', date: '2026-12-24', 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'haber-'));
 
 test('depodaki bütün dosyalar sağlam', () => {
-  for (const dir of ['news', 'history']) for (const d of c.load(__dirname, dir)) assert.deepStrictEqual(d.problems, [], d.day);
+  for (const dir of ['news', 'history', 'news-en', 'history-en']) for (const d of c.load(__dirname, dir)) assert.deepStrictEqual(d.problems, [], d.day);
 });
 
 test('denetim', () => {
   const bad = (i, day = '2026-12-25') => c.check(i, day).join('|');
   assert.strictEqual(bad(news(0)), '');
-  assert.match(bad(news(0, { date: '2026-12-23' })), /uymuyor/);
+  assert.strictEqual(bad(news(0, { date: '2026-12-22' })), '');
+  assert.match(bad(news(0, { date: '2026-12-21' })), /uymuyor/);
   assert.match(bad(news(0, { date: '2026-12-26' })), /uymuyor/);
   assert.match(bad(news(0, { sources: ['https://a.com/1', 'https://www.a.com/2'] })), /iki ayrı/);
   assert.match(bad(news(0, { category: 'history' })), /konu/);
@@ -46,10 +47,26 @@ test('site üretimi: bozuk dosya ve haber atlanır, son 7 gün, günde en çok 5
   w('news/2026-12-18.json', [news(1, { date: '2026-12-18' })]); // 8. gün: çıkar
   w('history/12-23.json', seed);
   const out = path.join(root, '_site');
-  assert.deepStrictEqual(c.build(root, out), { feed: 3, history: 1 });
+  assert.deepStrictEqual(c.build(root, out), { feed: 3, history: 1, en: { feed: 0, history: 0 } });
   const feed = JSON.parse(fs.readFileSync(path.join(out, 'feed.json'), 'utf8')).items;
   assert.deepStrictEqual(feed.map((i) => i.id), ['2026-12-25-1-tech', '2026-12-25-2-tech', '2026-12-19-1-tech']);
   assert.ok(feed.every((i) => i.gifts.length === 4));
+});
+
+test('İngilizce: Q W X olur, Türkçe harf ve yasak konu olmaz; yedek haber bozuğun yerine geçer; eksik gün sayılır', () => {
+  const words = ['QUICK WINDS BOXED', 'RIVERS GLOWED', 'MUSEUMS OPENED', 'SINGERS TOURED', 'ROBOTS JUMPED', 'TIGERS RESTED', 'PLANETS ALIGNED'];
+  const en = (i, extra) => news(0, { text: `${words[i]} ${'WHILE HAPPY VISITORS WATCHED THE BRIGHT SHOW FROM THE WIDE GREEN HILLS NEAR THE OLD HARBOUR'}`, ...extra });
+  assert.deepStrictEqual(c.check(en(0), '2026-12-25', true), []);
+  assert.match(c.check(en(0, { text: `${en(0).text} İ` }), '2026-12-25', true).join('|'), /İ/);
+  assert.match(c.check(en(0, { text: en(0).text.replace('HAPPY', 'ARRESTED') }), '2026-12-25', true).join('|'), /yasak/);
+  const root = tmp();
+  fs.mkdirSync(path.join(root, 'news'));
+  const items = Array.from({ length: 7 }, (_, i) => news(i % seed.length, i === 1 ? { text: 'KISA' } : {})).slice(0, 5);
+  fs.writeFileSync(path.join(root, 'news/2026-12-25.json'), JSON.stringify({ items }));
+  assert.deepStrictEqual(c.short(root, '2026-12-25').length, 2);
+  fs.mkdirSync(path.join(root, 'history-en'));
+  fs.writeFileSync(path.join(root, 'history-en/12-25.json'), '{}');
+  assert.deepStrictEqual(c.missingHistory(root, '2026-12-25', 2), ['12-26', '12-27']);
 });
 
 test('birleştirme: yalnız yeni haber dosyası alınır, dal başka hiçbir şeyi değiştiremez', () => {

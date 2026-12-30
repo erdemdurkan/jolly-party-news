@@ -1,0 +1,59 @@
+{
+ "items": [
+  {
+   "category": "sport",
+   "date": "2026-12-29",
+   "text": "THE NORWEGIAN SKI JUMPER MARIUS LINDVIK WON THE OPENING EVENT OF THE FOUR HILLS TOURNAMENT IN THE GERMAN TOWN OF OBERSTDORF",
+   "detail": "Domen Prevc of Slovenia finished second.",
+   "story": "The Norwegian ski jumper Marius Lindvik won the opening event of the Four Hills Tournament in the German town of Oberstdorf.\n\nOn Tuesday 29 December he jumped 137 and 135 metres and scored 308.4 points. Last season's winner Domen Prevc was 13.9 points behind, and Stephan Embacher of Austria came third.",
+   "sources": [
+    "https://www.france24.com/en/live-news/20261229-lindvik-soars-to-victory-in-four-hills-opener",
+    "https://www.zdfheute.de/sport/wintersport/skispringen-vierschanzentournee-maenner-oberstdorf-100.html"
+   ]
+  },
+  {
+   "category": "tv",
+   "date": "2026-12-28",
+   "text": "THE NEW HARRY POTTER SERIES DREW ALMOST FORTY SEVEN MILLION VIEWERS AROUND THE WORLD IN ITS FIRST THREE DAYS SAYS HBO",
+   "detail": "It is a new premiere record for the company.",
+   "story": "The new Harry Potter series drew almost forty seven million viewers around the world in its first three days, says HBO.\n\nThe company said on 28 December that the first episode reached 46.8 million people, and the second reached 43.1 million. New episodes will arrive on Sundays from 3 January.",
+   "sources": [
+    "https://www.thewrap.com/creative-content/tv-shows/harry-potter-hbo-episodes-1-2-ratings/",
+    "https://www.tvline.com/2358159/harry-potter-premiere-ratings-episode-1-viewers-hbo-record/"
+   ]
+  },
+  {
+   "category": "commodity",
+   "date": "2026-12-29",
+   "text": "THE PRICE OF BRENT CRUDE OIL FELL ON TUESDAY AND CLOSED AT EIGHTY NINE DOLLARS AND THIRTY SEVEN CENTS FOR EACH BARREL",
+   "detail": "US crude oil also fell, to 78.93 dollars.",
+   "story": "The price of Brent crude oil fell on Tuesday and closed at eighty nine dollars and thirty seven cents for each barrel.\n\nThe February contract lost 78 cents, or about 0.9 percent, on 29 December. US crude dropped 1.2 percent to 78.93 dollars a barrel.\n\nThis is news, not investment advice.",
+   "sources": [
+    "https://www.nationthailand.com/news/world/40075221",
+    "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/"
+   ]
+  },
+  {
+   "category": "cinema",
+   "date": "2026-12-27",
+   "text": "THE SUPERHERO FILM AVENGERS DOOMSDAY HAS TAKEN MORE THAN ONE AND A HALF BILLION DOLLARS AT CINEMAS AROUND THE WORLD",
+   "detail": "Only seventeen films had done this before.",
+   "story": "The superhero film Avengers Doomsday has taken more than one and a half billion dollars at cinemas around the world.\n\nIt passed the mark over the Christmas weekend and became the eighteenth film ever to do so. It also stayed at the top of the North American box office for a second weekend in a row.",
+   "sources": [
+    "https://www.starnewskorea.com/en/movie/2026/12/29/2026122910245897225",
+    "https://screenrant.com/avengers-doomsday-box-office-week-2-global-result/"
+   ]
+  },
+  {
+   "category": "health",
+   "date": "2026-12-29",
+   "text": "A NEW SPINE DEVICE FOR PAIN THAT ALSO RECORDS HOW ACTIVE PATIENTS ARE EACH DAY HAS WON APPROVAL IN THE UNITED STATES",
+   "detail": "The maker announced the approval on Tuesday.",
+   "story": "A new spine device for pain that also records how active patients are each day has won approval in the United States.\n\nThe device, called Prospera RM+, is a new version of a system approved in 2023 for long lasting pain. A motion sensor inside counts active minutes. The maker plans a limited launch in early 2027.",
+   "sources": [
+    "https://www.hcplive.com/view/prospera-rm-spinal-cord-stimulator-gains-fda-approval-for-chronic-pain",
+    "https://www.neurologylive.com/view/fda-approves-prospera-rm-spinal-cord-stimulator-activity-data"
+   ]
+  }
+ ]
+}

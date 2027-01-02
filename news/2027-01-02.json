@@ -1,0 +1,60 @@
+{
+ "items": [
+  {
+   "category": "sport",
+   "date": "2027-01-01",
+   "text": "GARMİSCH KENTİNDE YAPILAN GELENEKSEL YENİ YIL KAYAKLA ATLAMA YARIŞINI İSVİÇRELİ BİR SPORCU BİRİNCİ SIRADA TAMAMLADI",
+   "detail": "Yarışın kazananı Gregor Deschwanden oldu.",
+   "story": "Garmisch kentinde yapılan geleneksel yeni yıl kayakla atlama yarışını İsviçreli bir sporcu birinci sırada tamamladı.\n\nGregor Deschwanden 136 metrelik atlayışıyla zirveye çıktı. Sert rüzgâr yüzünden ikinci tur iptal edilince sonuçlar ilk tura göre belirlendi. Avusturyalı Jan Hörl ikinci, Norveçli Marius Lindvik üçüncü oldu.",
+   "sources": [
+    "https://www.bluewin.ch/en/sport/deschwanden-becomes-only-the-third-swiss-athlete-to-win-the-new-year-s-ski-jumping-competition-li.3736777",
+    "https://www.fis-ski.com/ski-jumping/news/2026-27/deschwanden-wins-in-garmisch-after-second-round-cancellation"
+   ]
+  },
+  {
+   "category": "magazine",
+   "date": "2027-01-01",
+   "text": "VİYANA FİLARMONİ ORKESTRASININ GELENEKSEL YENİ YIL KONSERİNİ BU KEZ İLK DEFA ŞEF TUGAN SOKHİEV YÖNETTİ",
+   "detail": "Konser Viyana'daki ünlü Altın Salon'da verildi.",
+   "story": "Viyana Filarmoni Orkestrası'nın geleneksel yeni yıl konserini bu kez ilk defa şef Tugan Sokhiev yönetti.\n\nProgramda Strauss ailesinin eserleri öne çıktı ve besteci Josef Strauss'un doğumunun iki yüzüncü yılı anıldı. Viyana Kız Korosu da konserde ilk kez tek başına şarkı söyledi.",
+   "sources": [
+    "https://www.bluewin.ch/en/lifestyle/vienna-new-year-s-concert-waltz-show-despite-protests-and-boycotts-li.3736692",
+    "https://www.todoalicante.es/english/charming-expressive-sokhiev-steers-20270101030139-nt.html"
+   ]
+  },
+  {
+   "category": "cinema",
+   "date": "2027-01-01",
+   "text": "BİN DOKUZ YÜZ OTUZ BİR YAPIMI DRACULA VE FRANKENSTEİN FİLMLERİ AMERİKADA YILBAŞINDA KAMUYA AÇIK ESER OLDU",
+   "detail": "Bu ülkede filmlerin telif hakkı süresi doldu.",
+   "story": "Bin dokuz yüz otuz bir yapımı Dracula ve Frankenstein filmleri Amerika'da yılbaşında kamuya açık eser oldu.\n\n1 Ocak'ta o yılın birçok eserinin Amerika'daki telif koruması sona erdi. Listede Charlie Chaplin'in City Lights adlı filmi ile Virginia Woolf'un The Waves adlı romanı da var. Başka ülkelerde telif süreleri farklı olabiliyor.",
+   "sources": [
+    "https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/",
+    "https://glasstire.com/2027/01/01/highlights-of-public-domain-day-2027/",
+    "https://cspd.law.duke.edu/publicdomainday/2027"
+   ]
+  },
+  {
+   "category": "tv",
+   "date": "2026-12-31",
+   "text": "TELEVİZYONDA YILBAŞI GECESİNİN EN ÇOK İZLENEN YAYINI YİNE O SES TÜRKİYE YARIŞMASININ ÖZEL BÖLÜMÜ OLDU",
+   "detail": "Program TV8 kanalında yayımlandı.",
+   "story": "Televizyonda yılbaşı gecesinin en çok izlenen yayını yine O Ses Türkiye yarışmasının özel bölümü oldu.\n\n31 Aralık reyting sonuçlarında program üç izleyici grubunda da birinci sırada yer aldı. TRT 1'in Güneşli Günler adlı dizisi ise üç grupta da ikinci oldu.",
+   "sources": [
+    "https://boxofficeturkiye.com/haber/31-aralik-2026-reyting-sonuclari-o-ses-turkiye-bu-yilbasinda-da-zirvede--8473",
+    "https://www.medyatilkisi.com.tr/31-aralik-reyting-sonuclari-aciklandi-o-ses-turkiye-yilbasi-gecesini-zirvede-tamamladi"
+   ]
+  },
+  {
+   "category": "weather",
+   "date": "2027-01-01",
+   "text": "YENİ YILIN İLK GÜNÜNDE TÜRKİYENİN EN SOĞUK YERİ EKSİ YİRMİ DÖRT DERECEYLE ERZURUMUN AZİZİYE İLÇESİ OLDU",
+   "detail": "Erzurum merkezde ise eksi 17 derece ölçüldü.",
+   "story": "Yeni yılın ilk gününde Türkiye'nin en soğuk yeri eksi yirmi dört dereceyle Erzurum'un Aziziye ilçesi oldu.\n\nKar yağışının ardından bölgede dondurucu soğuk etkili oldu. Ardahan'da sıcaklık gece eksi 20 dereceye kadar düştü, Kars'ta ise eksi 11 derece görüldü.",
+   "sources": [
+    "https://www.ntv.com.tr/yerel-haberler/erzurum/kar-yerini-dondurucu-soguga-birakti-termometreler-eksi-24u-gordu-1758238",
+    "https://www.haberler.com/guncel/erzurum-kars-ardahan-ve-agri-da-soguk-etkili-20582103-haberi/"
+   ]
+  }
+ ]
+}
